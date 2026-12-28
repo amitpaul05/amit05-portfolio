@@ -4,7 +4,7 @@ const Projects = () => {
   const workProjects = [
     {
       title: "AYO",
-      description: "AI chat research platform connecting researchers with student participants via researcher-issued invite links. Migrated chat storage from LiteLLM middleware to direct LibreChat integration, giving researchers access to full conversation metadata without a proxy hop. Keycloak SSO authenticates all roles; Django validates Bearer JWTs against the Keycloak userinfo endpoint. Built a streaming ZIP export (turns + conversations CSVs) using a generator that drains every 500 rows, eliminating timeout failures on large session exports.",
+      description: "A research tool for studying how students use AI chat. Researchers invite students with a link, the students chat with an AI, and the researchers get the conversations to analyse. I connected the chat system to the research dashboard and built the export that lets researchers download large studies without the page timing out.",
       architectureNote: "Architecture: Keycloak SSO → Django API + Next.js dashboard → LibreChat (MongoDB) · PostgreSQL · LiteLLM proxy. Access via researcher-issued invite only.",
       url: null,
       screenshot: "/project-screenshots/ayo.png",
@@ -12,14 +12,14 @@ const Projects = () => {
     },
     {
       title: "Govara",
-      description: "AI-powered governance and compliance SaaS. Companies self-audit against ISO 27001 and ISO 42001 (AI governance) frameworks, upload evidence for assigned independent auditors, and share certifications with stakeholders via a public directory. Cross-framework control mapping reduces redundant evidence across frameworks. Built with Django, Celery async tasks, Stripe subscription billing, and a GPT-4o-mini compliance assistant.",
-      url: "https://govara-ui.idlewilddigital.com/",
+      description: "Helps companies prove they handle data security and AI responsibly. A company checks itself against international standards (ISO 27001 and ISO 42001), uploads its evidence, and an independent auditor reviews it. I worked on the self-audit process, subscription billing and an AI assistant that helps with the compliance questions.",
+      url: "https://govara.io/",
       screenshot: "/project-screenshots/govara.png",
       technologies: ["Django", "Next.js", "Stripe", "OpenAI", "Celery", "Redis", "PostgreSQL", "Cloudinary"]
     },
     {
       title: "SmallsLive",
-      description: "Ticket management platform for live jazz at three NYC venues (Smalls, Mezzrow, JazzCultural). Rebuilt the Stripe checkout flow on a legacy Django app to support 3DS2/SCA: server creates a PaymentIntent, client calls confirmCardPayment (which handles the 3DS challenge inline via Stripe.js), then submits for server-side capture on requires_capture — resolving declined EU cardholder transactions that broke under SCA enforcement.",
+      description: "The ticketing site for three New York jazz venues: Smalls, Mezzrow and Jazz Cultural. Many European cards were being declined because the old checkout couldn't handle the bank's extra security step. I rebuilt the payment flow so those customers can confirm with their bank and buy their tickets.",
       url: "https://smallslive.com/",
       screenshot: "/project-screenshots/smallslive.png",
       technologies: ["Django", "Stripe", "3DS2 / SCA", "Payment Processing"],
@@ -27,17 +27,24 @@ const Projects = () => {
     },
     {
       title: "ScholarStone",
-      description: "Multi-academy LMS platform modeled on Coursera/Udemy. Instructors create courses structured as chapters → video lessons (Vimeo or YouTube), manage a draft → review → published lifecycle, and build quizzes. Students enroll, track lesson completion, and receive auto-generated certificates on finishing a course. Supports multiple independent academies with their own instructor teams.",
-      url: "https://www.scholarstone.net/",
+      description: "An online learning platform, similar to Coursera, where several academies run their own courses. Instructors publish video lessons and quizzes. Students follow their progress and get a certificate when they finish. I built most of the backend, including the automatic certificates.",
+      url: "https://www.scholarstone.academy/",
       screenshot: "/project-screenshots/scholarstone.png",
       technologies: ["Django", "Django REST", "PostgreSQL", "LMS", "Certificate Generation"]
     },
     {
-      title: "Exporter Crabarian",
-      description: "ERP system for freight export management — Django REST backend, Vue.js frontend. Covers the full export workflow: inventory tracking → shipment creation → flight booking → sales and order management → payment processing → ledger reconciliation. Multi-company architecture with per-company configuration and role-based access.",
-      url: "https://exporter.crabarian.com/",
-      screenshot: "/project-screenshots/crabarian.png",
-      technologies: ["Django", "Vue.js", "PostgreSQL", "REST API", "Multi-tenant"]
+      title: "Sikago",
+      description: "An online marketplace in Bangladesh where many sellers share one shop. Each seller manages their own products and discounts, and can also open a separate store on their own web address. I built the system that sets up those stores, along with seller discounts and Stripe card payments.",
+      url: "https://www.sikago.app/",
+      screenshot: "/project-screenshots/sikago.png",
+      technologies: ["Django", "Django Oscar", "Next.js", "PostgreSQL", "Celery", "Redis", "Stripe", "SSLCommerz"]
+    },
+    {
+      title: "Simplo",
+      description: "A hosting service that gives you a working website in about a minute, with no server setup. It runs on Backdrop CMS, a free tool for building and editing websites. I built the parts that let customers move an existing site in, use their own domain name and restore from a backup.",
+      url: "https://www.simplo.site/",
+      screenshot: "/project-screenshots/simplo.png",
+      technologies: ["Django", "Docker", "Celery", "Redis", "PostgreSQL", "Nginx", "Let's Encrypt"]
     }
   ];
 
